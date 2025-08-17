@@ -13,4 +13,13 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> invalidCursorException(CursorException e) {
         return new ResponseEntity<>("Date provided is not valid", HttpStatus.BAD_REQUEST);
     }
+
+    @ExceptionHandler(InvalidIdException.class)
+    public ResponseEntity<Response> handleInvalidIdException(InvalidIdException e) {
+        Response response = Response.builder()
+                .message(e.getMessage())
+                .build();
+
+        return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+    }
 }

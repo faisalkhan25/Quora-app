@@ -15,4 +15,6 @@ public interface QuestionRepository extends ReactiveMongoRepository<Question, St
 
     Flux<Question> findAllByIdIsNotNull(Pageable pageable);
     Flux<Question> findAllByIdIsNotNull(LocalDate cursor, Pageable pageable);
+
+
 }

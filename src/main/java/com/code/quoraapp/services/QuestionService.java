@@ -62,4 +62,13 @@ public class QuestionService implements IQuestionService{
         }
 
     }
+
+    @Override
+    public Mono<QuestionResponseDTO> getQuestionById(String id) {
+        
+        return questionRepository.findById(id)
+                .map(QuestionMapper::toQuestionResponseDTO)
+                .doOnSuccess(success -> System.out.println("success is done at service layer"))
+                .doOnError(IllegalArgumentException.class, Throwable::printStackTrace);
+    }
 }

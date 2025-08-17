@@ -11,4 +11,6 @@ public interface IQuestionService {
     Mono<QuestionResponseDTO> createQuestion(QuestionRequestDTO question);
 
     Flux<QuestionResponseDTO> getAllQuestions(String cursor, int size);
+
+    Mono<QuestionResponseDTO> getQuestionById(String id);
 }

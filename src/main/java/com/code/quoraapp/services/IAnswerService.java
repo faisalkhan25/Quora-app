@@ -9,4 +9,5 @@ import reactor.core.publisher.Mono;
 public interface IAnswerService {
     Mono<AnswerResponseDTO> createAnswer(AnswerRequestDTO answerRequestDTO);
     Flux<AnswerResponseDTO> getAllAnswers(String questionId);
+    Mono<AnswerResponseDTO> getAnswerById(String answerId);
 }
