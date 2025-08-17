@@ -2,6 +2,7 @@ package com.code.quoraapp.services;
 
 import com.code.quoraapp.dtos.QuestionRequestDTO;
 import com.code.quoraapp.dtos.QuestionResponseDTO;
+import com.code.quoraapp.exceptions.InvalidIdException;
 import com.code.quoraapp.mapper.QuestionMapper;
 import com.code.quoraapp.models.Question;
 import com.code.quoraapp.repositories.QuestionRepository;
@@ -67,8 +68,9 @@ public class QuestionService implements IQuestionService{
     public Mono<QuestionResponseDTO> getQuestionById(String id) {
         
         return questionRepository.findById(id)
+                .switchIfEmpty(Mono.error(new InvalidIdException("This Id is not Valid or not not exist")))
                 .map(QuestionMapper::toQuestionResponseDTO)
                 .doOnSuccess(success -> System.out.println("success is done at service layer"))
-                .doOnError(IllegalArgumentException.class, Throwable::printStackTrace);
+                .doOnError(InvalidIdException.class, Throwable::printStackTrace);
     }
 }
