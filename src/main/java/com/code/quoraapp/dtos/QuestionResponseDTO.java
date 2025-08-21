@@ -11,4 +11,5 @@ public class QuestionResponseDTO {
     private String id;
     private String title;
     private String description;
+    private Long views;
 }

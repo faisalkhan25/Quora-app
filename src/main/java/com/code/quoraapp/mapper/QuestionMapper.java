@@ -10,6 +10,7 @@ public class QuestionMapper {
                 .id(question.getId())
                 .title(question.getTitle())
                 .description(question.getContent())
+                .views(question.getViews())
                 .build();
     }
 }

@@ -68,7 +68,7 @@ public class QuestionService implements IQuestionService{
     public Mono<QuestionResponseDTO> getQuestionById(String id) {
         
         return questionRepository.findById(id)
-                .switchIfEmpty(Mono.error(new InvalidIdException("This Id is not Valid or not not exist")))
+                .switchIfEmpty(Mono.error(new InvalidIdException("This Id is not Valid or does not exist")))
                 .map(QuestionMapper::toQuestionResponseDTO)
                 .doOnSuccess(success -> System.out.println("success is done at service layer"))
                 .doOnError(InvalidIdException.class, Throwable::printStackTrace);
