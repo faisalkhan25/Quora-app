@@ -37,5 +37,4 @@ public class Answer {
 
     @LastModifiedDate
     private LocalDateTime updatedAt;
-
 }
